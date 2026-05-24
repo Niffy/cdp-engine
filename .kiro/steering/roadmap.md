@@ -9,11 +9,13 @@
 
 ## Phase 0 — Foundation (Current)
 - ✅ Repo scaffold (monorepo, Turborepo, pnpm workspaces)
-- ✅ Steering files (product, tech-stack, conventions, roadmap)
-- 🔲 Root `package.json`, `tsconfig.base.json`, `turbo.json`
-- 🔲 Prisma schema: `Tenant`, `SchemaDefinition`, `UserProfile`, `OutboxEvent`
-- 🔲 NestJS app bootstrap with health check endpoint
-- 🔲 Next.js app bootstrap with auth (NextAuth or Clerk)
+- ✅ Steering files (product, tech-stack, conventions, roadmap, backend-api)
+- ✅ Root `package.json`, `tsconfig.base.json`, `turbo.json`
+- ✅ Docker Compose: PostgreSQL 16, Elasticsearch 8, Redis 7
+- ✅ Prisma schema: `Tenant`, `SchemaDefinition`, `UserProfile`, `OutboxEvent`
+- ✅ `packages/core`: segment DSL types + `SegmentQueryTranslator`
+- ✅ NestJS app bootstrap with health check, TenantGuard, global exception filter
+- 🔲 Next.js app bootstrap with auth (NextAuth or Clerk) — deferred, backend-first
 
 ## Phase 1 — Schema Builder MVP
 - 🔲 `POST /tenants/:id/schema` — create/update schema definition
@@ -27,7 +29,7 @@
 - 🔲 Outbox event written atomically on every profile write
 - 🔲 BullMQ sync worker: reads outbox → bulk indexes into Elasticsearch
 
-## Phase 3 — Segmentation Engine
+## Phase 3 — Segmentation    Engine
 - 🔲 Internal segment condition DSL (JSON tree)
 - 🔲 `SegmentQueryTranslator` in `packages/core` (DSL → Elasticsearch query DSL)
 - 🔲 `POST /tenants/:id/segments/preview` — returns count + sample users
