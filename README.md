@@ -25,9 +25,51 @@ docs/
 
 ## Getting Started
 
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) and Docker Compose
+- [Node.js](https://nodejs.org/) 20+
+- [pnpm](https://pnpm.io/) 9+
+
+### 1. Configure environment
+
+```bash
+cp .env.example .env
+# Edit .env if needed — defaults work for local Docker setup
+```
+
+### 2. Start infrastructure
+
+```bash
+docker compose up -d   # PostgreSQL 16, Elasticsearch 8, Redis 7
+```
+
+### 3. Install dependencies
+
 ```bash
 pnpm install
-pnpm dev
+```
+
+### 4. Run database migrations
+
+```bash
+pnpm --filter @cdp/db db:migrate
+pnpm --filter @cdp/db db:generate
+```
+
+### 5. Start the API
+
+```bash
+pnpm --filter @cdp/api dev
+```
+
+The API will be available at `http://localhost:3000`. Health check: `GET /health`.
+
+### Running tests
+
+```bash
+pnpm --filter @cdp/api test          # run once
+pnpm --filter @cdp/api test:watch    # watch mode
 ```
 
 ## Key Concepts

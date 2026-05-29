@@ -15,6 +15,8 @@
 - ✅ Prisma schema: `Tenant`, `SchemaDefinition`, `UserProfile`, `OutboxEvent`
 - ✅ `packages/core`: segment DSL types + `SegmentQueryTranslator`
 - ✅ NestJS app bootstrap with health check, TenantGuard, global exception filter
+- ✅ `dotenv-cli` wired into `@cdp/db` scripts so `DATABASE_URL` resolves from root `.env`
+- 🔲 Prisma initial migration not yet created or applied — run `pnpm --filter @cdp/db db:migrate` to generate `prisma/migrations/` and apply to the database
 - 🔲 Next.js app bootstrap with auth (NextAuth or Clerk) — deferred, backend-first
 
 ## Phase 1 — Schema Builder MVP
